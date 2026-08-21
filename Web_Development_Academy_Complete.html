@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Web Development Academy</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:#182235;background:#eef5ff}
+.hero{min-height:92vh;color:white;text-align:center;display:flex;align-items:center;justify-content:center;padding:30px;background:linear-gradient(135deg,#0569bdcc,#152b69dd),url("https://static.vecteezy.com/system/resources/thumbnails/001/431/537/small/modern-eleganct-blue-background-free-vector.jpg") center/cover}
+.hero h1{font-size:clamp(42px,7vw,78px);margin:0 0 15px}.hero p{max-width:850px;font-size:20px;line-height:1.7;margin:auto}.btn{border:0;border-radius:10px;padding:13px 20px;margin:8px;font-size:16px;font-weight:bold;cursor:pointer;background:#0878d1;color:white}.btn.light{background:white;color:#075ca8}
+.wrap{max-width:1200px;margin:auto;padding:55px 6%}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}.card,.box,.lesson{background:white;padding:25px;border-radius:18px;box-shadow:0 8px 25px #0001}.card h3{margin-top:0}.box{max-width:650px;margin:auto}
+#details,#choose,.course{display:none}.field{margin:14px 0}.field label{display:block;font-weight:bold;margin-bottom:6px}.field input,.field select{width:100%;padding:12px;border:1px solid #ccd6e5;border-radius:8px}
+.course{min-height:100vh;padding:40px 6%}.htmlC{background:linear-gradient(135deg,#eaf6ff,#fff)}.cssC{background:linear-gradient(135deg,#fff0e7,#fff)}.jsC{background:linear-gradient(135deg,#fffde4,#fff)}
+.courseHead{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.courseHead h2{font-size:36px}.levels{display:flex;gap:7px;overflow:auto;padding:15px 0}.levels button{white-space:nowrap;border:0;padding:10px 14px;border-radius:8px;cursor:pointer;background:#dbe9f7}.levels button.active{background:#0878d1;color:#fff}
+.lesson h3{font-size:28px}.code{background:#111827;color:#d8e8ff;padding:18px;border-radius:12px;white-space:pre-wrap;overflow:auto;font-family:Consolas,monospace}.output{border:2px dashed #91abc4;border-radius:12px;padding:22px;margin:15px 0;background:#fbfdff;min-height:65px}.nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}.taglist{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.taglist span{background:#edf5ff;padding:9px;border-radius:7px;font-family:monospace}
+footer{background:#12233e;color:white;text-align:center;padding:28px}
+@media(max-width:600px){.hero p{font-size:17px}.courseHead h2{font-size:28px}}
+</style>
+</head>
+<body>
+
+<header class="hero" id="home">
+<div>
+<h1>Welcome to Our Website</h1>
+<p>Learn HTML, CSS and JavaScript from the first concept to advanced web development with code, explanations, output and projects.</p>
+<button class="btn light" onclick="show('details')">Start Full Course</button>
+</div>
+</header>
+
+<section class="wrap">
+<h2>Before You Start</h2>
+<div class="cards">
+<div class="card"><h3>HTML</h3><p>HTML creates the structure and content of a webpage.</p></div>
+<div class="card"><h3>CSS</h3><p>CSS controls the design, layout, colors, spacing and animations.</p></div>
+<div class="card"><h3>JavaScript</h3><p>JavaScript adds logic, interaction and dynamic behavior.</p></div>
+</div>
+</section>
+
+<section class="wrap" id="details">
+<div class="box">
+<h2>Basic Details</h2>
+<div class="field"><label>Your Name</label><input id="username" placeholder="Enter your name"></div>
+<div class="field"><label>Your Level</label><select><option>Complete Beginner</option><option>Basic Knowledge</option><option>Intermediate</option></select></div>
+<div class="field"><label>Your Goal</label><select><option>Learn Web Development</option><option>Build Websites</option><option>Become a Developer</option></select></div>
+<button class="btn" onclick="show('choose')">Continue</button>
+</div>
+</section>
+
+<section class="wrap" id="choose">
+<div class="box" style="text-align:center">
+<h2>Choose Your Language</h2>
+<p>Choose one to open its complete learning path.</p>
+<button class="btn" onclick="openCourse('html')">HTML</button>
+<button class="btn" onclick="openCourse('css')">CSS</button>
+<button class="btn" onclick="openCourse('js')">JavaScript</button>
+</div>
+</section>
+
+<div id="htmlCourse" class="course htmlC">
+<div class="courseHead"><h2>HTML — Complete Course</h2><button class="btn" onclick="back()">← Language Menu</button></div>
+<div id="htmlLevels" class="levels"></div><div id="htmlLesson" class="lesson"></div>
+</div>
+
+<div id="cssCourse" class="course cssC">
+<div class="courseHead"><h2>CSS — Complete Course</h2><button class="btn" onclick="back()">← Language Menu</button></div>
+<div id="cssLevels" class="levels"></div><div id="cssLesson" class="lesson"></div>
+</div>
+
+<div id="jsCourse" class="course jsC">
+<div class="courseHead"><h2>JavaScript — Complete Course</h2><button class="btn" onclick="back()">← Language Menu</button></div>
+<div id="jsLevels" class="levels"></div><div id="jsLesson" class="lesson"></div>
+</div>
+
+<footer>Web Development Academy • Learn • Practice • Build</footer>
+
+<script>
+const HTML=[
+["What is HTML?","HTML means HyperText Markup Language. It provides the structure of a webpage.","<h1>Hello World</h1>\\n<p>My first webpage.</p>","<h1>Hello World</h1><p>My first webpage.</p>"],
+["HTML Document","A document normally has DOCTYPE, html, head and body.","<!DOCTYPE html>\\n<html>\\n<head><title>Page</title></head>\\n<body><h1>My Site</h1></body>\\n</html>","<h1>My Site</h1>"],
+["Headings","h1 through h6 create headings from highest to lower levels.","<h1>Main</h1>\\n<h2>Section</h2>\\n<h3>Topic</h3>","<h1>Main</h1><h2>Section</h2><h3>Topic</h3>"],
+["Paragraphs & Breaks","p creates paragraphs. br creates a line break and hr creates a thematic break.","<p>Hello</p>\\n<p>World<br>Academy</p>\\n<hr>","<p>Hello</p><p>World<br>Academy</p><hr>"],
+["Text Formatting","Important text tags include strong, b, em, i, u, mark, small, del, ins, sub and sup.","<strong>Important</strong> <em>Emphasis</em> <mark>Mark</mark>\\nH<sub>2</sub>O","<strong>Important</strong> &nbsp; <em>Emphasis</em> &nbsp; <mark>Mark</mark><br>H<sub>2</sub>O"],
+["Links","The a element creates hyperlinks using href.","<a href='https://example.com'>Visit Website</a>","<a href='https://example.com'>Visit Website</a>"],
+["Images","img displays an image. src gives its source and alt provides alternative text.","<img src='https://static.vecteezy.com/system/resources/thumbnails/001/431/537/small/modern-eleganct-blue-background-free-vector.jpg' alt='Blue background' width='300'>","<img src='https://static.vecteezy.com/system/resources/thumbnails/001/431/537/small/modern-eleganct-blue-background-free-vector.jpg' alt='Blue background' width='300'>"],
+["Lists","Use ul/ol for lists and li for each item. dl, dt and dd are used for description lists.","<ul>\\n<li>HTML</li><li>CSS</li><li>JavaScript</li>\\n</ul>","<ul><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>"],
+["Tables","Tables use table, tr, th and td. Larger tables can use caption, thead, tbody and tfoot.","<table border='1'><tr><th>Name</th><th>Skill</th></tr><tr><td>VJ</td><td>HTML</td></tr></table>","<table border='1' cellpadding='8'><tr><th>Name</th><th>Skill</th></tr><tr><td>VJ</td><td>HTML</td></tr></table>"],
+["Forms","Forms collect information with form, label, input, textarea, select and button.","<label>Name</label><input placeholder='Your name'>\\n<button>Submit</button>","<label>Name</label><br><input placeholder='Your name'><button>Submit</button>"],
+["Input Types","Common types include text, password, email, number, date, time, checkbox, radio, file, range, color, url, tel, search, submit and reset.","<input type='email' placeholder='Email'>\\n<input type='date'>\\n<label><input type='checkbox'> Agree</label>","<input type='email' placeholder='Email'><br><input type='date'><br><label><input type='checkbox'> Agree</label>"],
+["Audio & Video","audio and video embed media. controls gives the user playback controls.","<audio controls src='audio.mp3'></audio>\\n<video controls width='250' src='video.mp4'></video>","Media controls appear when valid files are supplied."],
+["iframe","iframe embeds another webpage or document inside the page.","<iframe src='https://example.com' title='Example'></iframe>","An embedded frame appears when the destination allows embedding."],
+["Semantic HTML","header, nav, main, section, article, aside and footer describe page structure.","<header>Header</header>\\n<nav>Menu</nav>\\n<main><section><h1>Content</h1></section></main>\\n<footer>Footer</footer>","<header>Header</header><nav>Menu</nav><main><section><h1>Content</h1></section></main><footer>Footer</footer>"],
+["div & span","div is a generic block container and span is a generic inline container.","<div>Block</div>\\n<p>Hello <span>world</span></p>","<div>Block</div><p>Hello <span>world</span></p>"],
+["Global Attributes","Important attributes include id, class, title, style, hidden, lang, tabindex and data-* attributes.","<p id='intro' class='note' title='Info'>Hello</p>","<p id='intro' class='note' title='Info'>Hello</p>"],
+["Meta & Favicon","meta elements describe the document. viewport helps responsive pages and link can define a favicon.","<meta name='viewport' content='width=device-width, initial-scale=1'>\\n<link rel='icon' href='favicon.ico'>","Metadata works behind the scenes; the favicon can appear in the browser tab."],
+["Entities","Entities represent reserved or special characters such as &lt;, &gt;, &amp;, &copy; and &nbsp;.","<p>&lt;h1&gt;Hello&lt;/h1&gt;</p>\\n<p>&copy; 2026</p>","<p>&lt;h1&gt;Hello&lt;/h1&gt;</p><p>&copy; 2026</p>"],
+["Accessibility","Use semantic elements, alt text, labels, logical headings and keyboard-friendly controls.","<label for='email'>Email</label>\\n<input id='email' type='email' aria-label='Email address'>","<label for='email'>Email</label><br><input id='email' type='email'>"],
+["Advanced Forms","fieldset and legend group controls. required, min, max and other attributes support validation.","<fieldset><legend>Account</legend>\\n<input type='email' required>\\n</fieldset>","<fieldset><legend>Account</legend><input type='email' required></fieldset>"],
+["Responsive Images","picture, source, srcset and sizes let browsers select appropriate images.","<picture><source media='(min-width:800px)' srcset='large.jpg'><img src='small.jpg' alt='Example'></picture>","The browser selects a matching source when the files exist."],
+["HTML Project","Combine headings, links, images, lists, tables, forms and semantic sections into a real page.","<header><h1>My Academy</h1></header>\\n<main><section><h2>About Me</h2><p>I am learning HTML.</p></section></main>\\n<footer>2026</footer>","<header><h1>My Academy</h1></header><main><section><h2>About Me</h2><p>I am learning HTML.</p></section></main><footer>2026</footer>"],
+["Advanced HTML Project","Build a multi-section, accessible learning website and connect several pages.","<nav><a href='index.html'>Home</a> <a href='courses.html'>Courses</a></nav>\\n<main><article><h1>Web Academy</h1></article></main>","<nav><a href='index.html'>Home</a> <a href='courses.html'>Courses</a></nav><main><article><h1>Web Academy</h1></article></main>"]
+];
+
+const CSS=[
+["What is CSS?","CSS means Cascading Style Sheets. It controls how HTML elements look.","h1 { color: blue; }","<h1 style='color:blue'>Hello CSS</h1>"],
+["CSS Syntax","A CSS rule contains a selector, a property and a value.","p { color: red; font-size: 20px; }","<p style='color:red;font-size:20px'>Styled paragraph</p>"],
+["Selectors","Learn element, class, id, universal, attribute and grouping selectors.",".card { padding: 20px; }\\n#title { color: blue; }","<div style='padding:20px;background:#e8f4ff'><b style='color:blue'>Card</b></div>"],
+["Colors","CSS supports names, hex, rgb, rgba, hsl and more.","body { background: #eaf6ff; color: #123; }","<div style='background:#eaf6ff;padding:20px'>Colored area</div>"],
+["Backgrounds","Use background-color, image, repeat, position and size.","div { background: linear-gradient(90deg,#08f,#83f); }","<div style='background:linear-gradient(90deg,#08f,#83f);height:80px;border-radius:10px'></div>"],
+["Fonts & Text","Control font-family, size, weight, line-height, alignment, spacing and decoration.","p { font-size: 20px; font-weight: bold; text-align: center; }","<p style='font-size:20px;font-weight:bold;text-align:center'>Styled Text</p>"],
+["Box Model","Every element has content, padding, border and margin.",".box { width:200px; padding:20px; border:3px solid; margin:20px; }","<div style='width:200px;padding:20px;border:3px solid;margin:20px'>Box Model</div>"],
+["Width & Height","Use width, height, min/max dimensions and box-sizing.","* { box-sizing: border-box; }\\n.box { width: 250px; max-width:100%; }","<div style='width:250px;max-width:100%;padding:20px;background:#dff'>Responsive box</div>"],
+["Display","Learn block, inline, inline-block, none, flex and grid.","span { display:inline-block; padding:10px; }","<span style='display:inline-block;padding:10px;background:#ffd'>Inline block</span>"],
+["Position","Static, relative, absolute, fixed and sticky position elements.",".box { position: relative; top: 10px; }","<div style='position:relative;top:10px;background:#def;padding:15px'>Moved box</div>"],
+["Flexbox","Flexbox makes one-dimensional layouts easy.",".row { display:flex; gap:10px; justify-content:center; }","<div style='display:flex;gap:10px;justify-content:center'><b>One</b><b>Two</b><b>Three</b></div>"],
+["Grid","CSS Grid creates powerful two-dimensional layouts.",".grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }","<div style='display:grid;grid-template-columns:repeat(3,1fr);gap:10px'><i>A</i><i>B</i><i>C</i></div>"],
+["Borders & Radius","Control border style, width, color and rounded corners.",".card { border:2px solid #078; border-radius:15px; }","<div style='border:2px solid #078;border-radius:15px;padding:20px'>Rounded Card</div>"],
+["Shadows","box-shadow and text-shadow add depth.",".card { box-shadow:0 8px 20px #0003; }","<div style='padding:25px;box-shadow:0 8px 20px #0003;border-radius:12px'>Shadow</div>"],
+["Pseudo-classes","Use :hover, :focus, :active, :first-child and many others.","button:hover { transform:scale(1.05); }","<button style='padding:12px'>Hover me</button>"],
+["Pseudo-elements","::before and ::after can create generated decorative content.","h2::before { content:'★ '; }","<h2>Star Heading</h2>"],
+["Transitions","Transitions make property changes smooth.","button { transition:transform .3s; }\\nbutton:hover { transform:scale(1.1); }","<button style='transition:transform .3s;padding:12px'>Hover for transition</button>"],
+["Transforms","Translate, rotate, scale and skew elements.",".box { transform: rotate(5deg); }","<div style='display:inline-block;padding:20px;background:#def;transform:rotate(5deg)'>Rotated</div>"],
+["Animations","@keyframes defines multi-step CSS animations.","@keyframes move { from{transform:translateX(0)} to{transform:translateX(100px)} }","<div style='padding:15px;background:#def'>Animation concept</div>"],
+["Responsive Design","Media queries adapt layouts to different screen sizes.","@media(max-width:600px){ .menu{display:block;} }","Resize the browser to test responsive layouts."],
+["CSS Variables","Custom properties store reusable values.",":root { --main:#0878d1; }\\nbutton { background:var(--main); }","<button style='background:#0878d1;color:white;border:0;padding:12px'>Variable-style button</button>"],
+["Gradients","Linear and radial gradients create smooth color transitions.","background: linear-gradient(135deg,#08f,#80f);","<div style='height:80px;border-radius:10px;background:linear-gradient(135deg,#08f,#80f)'></div>"],
+["Units","Common units include px, %, em, rem, vw, vh and more.","font-size:2rem; width:80%; min-height:20vh;","<div style='font-size:2rem;width:80%;padding:10px;background:#eef'>Responsive units</div>"],
+["Forms Styling","Style inputs, labels, buttons and focus states.","input:focus { outline:3px solid #8cf; }","<input style='padding:12px;border:1px solid #999' placeholder='Click me'>"],
+["Navbar Project","Combine flexbox, colors, spacing, hover effects and responsive ideas to make navigation.","nav { display:flex; gap:20px; padding:15px; }","<nav style='display:flex;gap:20px;padding:15px;background:#123;color:white'><b>Home</b><b>Courses</b><b>Contact</b></nav>"],
+["Card Project","Build reusable cards using the box model, shadows, typography and buttons.",".card { padding:20px; border-radius:16px; box-shadow:0 5px 20px #0002; }","<div style='padding:20px;border-radius:16px;box-shadow:0 5px 20px #0002'><h3>Course Card</h3><p>Learn CSS</p></div>"],
+["Advanced Layout","Combine Grid and Flexbox for complete page layouts.","main { display:grid; grid-template-columns:2fr 1fr; gap:20px; }","<div style='display:grid;grid-template-columns:2fr 1fr;gap:10px'><div style='background:#def;padding:20px'>Main</div><div style='background:#fed;padding:20px'>Aside</div></div>"],
+["Accessibility Styling","Maintain readable contrast, visible focus and usable interactive sizes.","button:focus { outline:3px solid #f90; }","<button style='padding:12px'>Accessible button</button>"],
+["CSS Project","Create a complete responsive landing page using everything learned.","body { margin:0; }\\n.hero { min-height:80vh; display:grid; place-items:center; }","<div style='min-height:150px;display:grid;place-items:center;background:#eaf6ff'><h2>Landing Page</h2></div>"],
+["Advanced CSS Project","Create a polished responsive dashboard using Grid, Flexbox, variables, animations and media queries.",":root{--brand:#0878d1}\\n.dashboard{display:grid;gap:20px}","<div style='display:grid;grid-template-columns:repeat(3,1fr);gap:10px'><div style='padding:20px;background:#eaf6ff'>1</div><div style='padding:20px;background:#eaf6ff'>2</div><div style='padding:20px;background:#eaf6ff'>3</div></div>"]
+];
+
+const JS=[
+["What is JavaScript?","JavaScript is a programming language used to add behavior and interactivity to webpages.","console.log('Hello JavaScript');","Open the browser console to see: Hello JavaScript"],
+["Variables","Use let and const to store values. var exists but is generally avoided in modern code.","let name = 'VJ';\\nconst age = 17;","Variables store values that JavaScript can use."],
+["Data Types","Common types include string, number, boolean, null, undefined, object and symbol.","let name='VJ';\\nlet age=17;\\nlet active=true;","name is text, age is a number and active is boolean."],
+["Operators","Use arithmetic, comparison, logical, assignment and other operators.","let total = 10 + 5;\\nlet adult = age >= 18;","total becomes 15."],
+["If / Else","Conditions choose which code runs.","let age=17;\\nif(age>=18){console.log('Adult')}else{console.log('Under 18')}","The example prints: Under 18"],
+["Switch","switch is useful when one value has several possible cases.","let day='Monday';\\nswitch(day){case 'Monday': console.log('Start'); break;}","The example prints: Start"],
+["Loops","for, while and do...while repeat code.","for(let i=1;i<=3;i++){console.log(i)}","The loop prints 1, 2 and 3."],
+["Functions","Functions group reusable code. They can accept parameters and return values.","function add(a,b){return a+b;}\\nconsole.log(add(2,3));","The result is 5."],
+["Arrow Functions","Arrow functions provide a concise function syntax.","const add=(a,b)=>a+b;\\nconsole.log(add(4,6));","The result is 10."],
+["Strings","Strings can be combined and processed with methods and template literals.","const name='VJ';\\nconsole.log(`Hello ${name}`);","Hello VJ"],
+["Numbers & Math","JavaScript provides numeric operators and the Math object.","console.log(Math.max(10,20));","20"],
+["Arrays","Arrays store ordered collections. Learn push, pop, shift, unshift, map, filter and more.","const skills=['HTML','CSS'];\\nskills.push('JavaScript');","The array becomes HTML, CSS, JavaScript."],
+["Objects","Objects store related properties and values.","const user={name:'VJ',level:1};\\nconsole.log(user.name);","VJ"],
+["Destructuring","Destructuring extracts values from arrays and objects.","const user={name:'VJ'};\\nconst {name}=user;","name contains VJ."],
+["DOM Basics","The DOM represents the webpage as objects that JavaScript can read and change.","document.getElementById('title').textContent='Changed';","A heading with id title changes its text."],
+["Selecting Elements","Use getElementById, querySelector and querySelectorAll to find elements.","const title=document.querySelector('h1');\\ntitle.textContent='New Title';","The first h1 becomes New Title."],
+["Changing Styles","JavaScript can change classes, styles and attributes.","document.querySelector('p').style.color='blue';","The paragraph becomes blue."],
+["Events","Events respond to user actions such as click, input, submit and keydown.","button.addEventListener('click',()=>alert('Clicked'));","Clicking the button triggers the handler."],
+["Forms with JS","Read form values, validate input and show feedback.","const value=document.querySelector('#name').value;","JavaScript can read the entered name."],
+["Arrays Methods","map, filter, find, reduce and forEach are essential for working with collections.","[1,2,3].map(n=>n*2);","The result is [2,4,6]."],
+["Date & Time","The Date object works with dates and times.","const now=new Date();\\nconsole.log(now.getFullYear());","The current year is returned."],
+["JSON","JSON is a common text format for exchanging structured data.","const user={name:'VJ'};\\nconst text=JSON.stringify(user);","The object becomes JSON text."],
+["Local Storage","localStorage can save simple browser data as strings.","localStorage.setItem('name','VJ');\\nlocalStorage.getItem('name');","The browser stores and retrieves VJ."],
+["Error Handling","try, catch and finally help handle runtime errors.","try{throw new Error('Test')}catch(e){console.log(e.message)}","The example prints: Test"],
+["Promises","Promises represent asynchronous work that may complete later.","Promise.resolve('Done').then(value=>console.log(value));","Done is printed asynchronously."],
+["Async / Await","async and await make Promise-based code easier to read.","async function run(){const value=await Promise.resolve('Done'); console.log(value)}","The async function eventually prints Done."],
+["Fetch API","fetch is used to request resources over the network.","fetch('/data.json').then(r=>r.json()).then(data=>console.log(data));","A response can be converted to JSON and used."],
+["Mini Project","Combine DOM selection, events, variables and functions to build an interactive counter.","let count=0;\\nbutton.onclick=()=>result.textContent=++count;","Each click increases the counter."],
+["Advanced Project","Build a complete interactive web app using DOM, forms, arrays, objects, storage and asynchronous code.","const app={users:[],add(user){this.users.push(user)}};","This is the foundation for larger JavaScript applications."]
+];
+
+let state={html:0,css:0,js:0};
+function show(id){document.getElementById(id).style.display='block';document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+function openCourse(type){
+document.getElementById('choose').style.display='none';
+document.querySelectorAll('.course').forEach(x=>x.style.display='none');
+document.getElementById(type+'Course').style.display='block';
+const data=type==='html'?HTML:type==='css'?CSS:JS;
+build(type,data);render(type,data);
+window.scrollTo(0,0);
+}
+function build(type,data){
+const bar=document.getElementById(type+'Levels');bar.innerHTML='';
+data.forEach((x,i)=>{const b=document.createElement('button');b.textContent='Level '+(i+1);b.onclick=()=>{state[type]=i;render(type,data)};bar.appendChild(b)})
+}
+function render(type,data){
+const i=state[type],x=data[i];
+document.querySelectorAll('#'+type+'Levels button').forEach((b,n)=>b.classList.toggle('active',n===i));
+document.getElementById(type+'Lesson').innerHTML=`
+<h3>Level ${i+1}: ${x[0]}</h3>
+<p style="line-height:1.7">${x[1]}</p>
+<h4>Code</h4><pre class="code">${esc(x[2])}</pre>
+<h4>Output / Result</h4><div class="output">${x[3]}</div>
+<h4>Practice</h4><p style="line-height:1.7">Write this example yourself, change one part, run it in your browser, and observe the result.</p>
+<div class="nav"><button class="btn" onclick="prev('${type}',${data.length})">← Previous</button><button class="btn" onclick="next('${type}',${data.length})">${i===data.length-1?'Finish Course':'Next Level →'}</button></div>`;
+}
+function prev(type,len){if(state[type]>0){state[type]--;render(type,type==='html'?HTML:type==='css'?CSS:JS);window.scrollTo({top:0,behavior:'smooth'})}}
+function next(type,len){if(state[type]<len-1){state[type]++;render(type,type==='html'?HTML:type==='css'?CSS:JS);window.scrollTo({top:0,behavior:'smooth'})}else alert('Congratulations! You completed this course roadmap!')}
+function back(){document.querySelectorAll('.course').forEach(x=>x.style.display='none');show('choose')}
+function esc(s){return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
+</script>
+</body>
+</html>
